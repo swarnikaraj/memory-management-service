@@ -52,7 +52,8 @@ func (r *BucketRateLimiter) Allow( clientId string) bool{
 	bucket:=r.clients[clientId]
     
 	if bucket==nil || time.Now().After(bucket.expiresAt){
-		r.clients[clientId]=&ClientBucket{tokens:r.capcity,last:time.Now(), expiresAt: time.Now().Add(r.ttl)}
+		bucket=&ClientBucket{tokens:r.capcity,last:time.Now(), expiresAt: time.Now().Add(r.ttl)}
+		r.clients[clientId]=bucket
 	}
     r.mu.Unlock()
 
